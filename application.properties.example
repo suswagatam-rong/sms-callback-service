@@ -1,0 +1,18 @@
+# Example external configuration file for sms-callback-service
+# Place the real file on the server at /etc/sms-callback-service/application.properties
+# or in ./config/application.properties next to the WAR.
+
+spring.datasource.db1.username=sms_user
+spring.datasource.db1.password=changeme
+
+spring.datasource.db2.username=sms_user
+spring.datasource.db2.password=changeme
+
+spring.datasource.db3.username=sms_user
+spring.datasource.db3.password=changeme
+
+spring.datasource.db4.username=sms_user
+spring.datasource.db4.password=changeme
+
+sms.callback.security.username=gateway
+sms.callback.security.password=testpassword

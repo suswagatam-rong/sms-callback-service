@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    db1:
+      jdbc-url: jdbc:h2:mem:db1;MODE=Oracle;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+    db2:
+      jdbc-url: jdbc:h2:mem:db2;MODE=Oracle;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+    db3:
+      jdbc-url: jdbc:h2:mem:db3;MODE=Oracle;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+    db4:
+      jdbc-url: jdbc:h2:mem:db4;MODE=Oracle;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+      driver-class-name: org.h2.Driver
+
+sms:
+  callback:
+    security:
+      username: gateway
+      password: testpassword

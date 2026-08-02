@@ -1,0 +1,116 @@
+spring:
+  config:
+    import:
+      - optional:file:/etc/sms-callback-service/application.properties
+      - optional:file:./config/application.properties
+
+  application:
+    name: sms-callback-service
+
+  datasource:
+    db1:
+      jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL1
+      username: 
+      password: 
+      driver-class-name: oracle.jdbc.OracleDriver
+      hikari:
+        pool-name: db1-pool
+        maximum-pool-size: 20
+        minimum-idle: 5
+        connection-timeout: 5000
+    db2:
+      jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL2
+      username: 
+      password: 
+      driver-class-name: oracle.jdbc.OracleDriver
+      hikari:
+        pool-name: db2-pool
+        maximum-pool-size: 20
+        minimum-idle: 5
+        connection-timeout: 5000
+    db3:
+      jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL3
+      username: 
+      password: 
+      driver-class-name: oracle.jdbc.OracleDriver
+      hikari:
+        pool-name: db3-pool
+        maximum-pool-size: 20
+        minimum-idle: 5
+        connection-timeout: 5000
+    db4:
+      jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL4
+      username: 
+      password: 
+      driver-class-name: oracle.jdbc.OracleDriver
+      hikari:
+        pool-name: db4-pool
+        maximum-pool-size: 20
+        minimum-idle: 5
+        connection-timeout: 5000
+
+sms:
+  callback:
+    security:
+      username: 
+      password: 
+    executor:
+      lookup:
+        core-pool-size: 8
+        max-pool-size: 32
+        queue-capacity: 500
+        thread-name-prefix: sms-lookup-
+      update:
+        core-pool-size: 8
+        max-pool-size: 32
+        queue-capacity: 500
+        thread-name-prefix: sms-update-
+    throttling:
+      max-concurrent-requests: 50
+      acquire-timeout-ms: 50
+      queue-saturation-threshold: 0.8
+    orchestrator:
+      lookup-timeout-ms: 800
+      processing-timeout-ms: 950
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+server:
+  error:
+    include-message: always
+
+logging:
+  file:
+    name: logs/sms-callback-service.log
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 30
+      file-name-pattern: logs/sms-callback-service.%d{yyyy-MM-dd}.log.gz
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS Z} [%thread] %-5level %logger{40} [correlationId=%X{correlationId}] - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS Z} [%thread] %-5level %logger{40} [correlationId=%X{correlationId}] - %msg%n"
+  level:
+    root: INFO
+    com.tcs.sms.callbackservice: DEBUG
+    com.tcs.sms.callbackservice.controller: DEBUG
+    com.tcs.sms.callbackservice.service: DEBUG
+    com.tcs.sms.callbackservice.orchestrator: DEBUG
+    com.tcs.sms.callbackservice.repository: DEBUG
+    com.tcs.sms.callbackservice.filter: DEBUG
+    com.tcs.sms.callbackservice.interceptor: DEBUG
+    com.tcs.sms.callbackservice.exception: DEBUG
+    com.tcs.sms.callbackservice.config: INFO
+    com.tcs.sms.callbackservice.util: DEBUG
+    org.springframework.jdbc.core: DEBUG
+    org.springframework.jdbc.core.namedparam: DEBUG
+    org.springframework.security: WARN
+    org.springframework.web: INFO
+    com.zaxxer.hikari: INFO
