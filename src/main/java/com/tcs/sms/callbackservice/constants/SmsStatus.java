@@ -8,12 +8,12 @@ import java.util.Set;
 
 public enum SmsStatus {
 
-    SUBMITTED(1),
-    SENT(2),
-    DELIVERED(3),
-    FAILED(4),
-    EXPIRED(5),
-    REJECTED(6);
+    SUBMITTED,
+    SENT,
+    DELIVERED,
+    FAILED,
+    EXPIRED,
+    REJECTED;
 
     private static final Map<String, SmsStatus> LOOKUP;
     private static final Set<String> ALLOWED_VALUES;
@@ -21,33 +21,26 @@ public enum SmsStatus {
     static {
         Map<String, SmsStatus> lookup = new HashMap<String, SmsStatus>();
         Set<String> allowed = new HashSet<String>();
+
         for (SmsStatus status : values()) {
             lookup.put(status.name(), status);
             allowed.add(status.name());
         }
+
         LOOKUP = Collections.unmodifiableMap(lookup);
         ALLOWED_VALUES = Collections.unmodifiableSet(allowed);
     }
 
-    private final int order;
-
-    SmsStatus(int order) {
-        this.order = order;
-    }
-
-    public int getOrder() {
-        return order;
-    }
-
     public static boolean isAllowed(String value) {
-        return value != null && ALLOWED_VALUES.contains(value.toUpperCase());
+        return value != null &&
+                ALLOWED_VALUES.contains(value.trim().toUpperCase());
     }
 
     public static SmsStatus fromValue(String value) {
         if (value == null) {
             return null;
         }
-        return LOOKUP.get(value.toUpperCase());
+        return LOOKUP.get(value.trim().toUpperCase());
     }
 
     public static Set<String> allowedValues() {
@@ -55,19 +48,9 @@ public enum SmsStatus {
     }
 
     public boolean isTerminal() {
-        return this == DELIVERED || this == FAILED || this == EXPIRED || this == REJECTED;
-    }
-
-    public boolean shouldOverwrite(SmsStatus current) {
-        if (current == null) {
-            return true;
-        }
-        if (this == current) {
-            return false;
-        }
-        if (current.isTerminal()) {
-            return this.order > current.order;
-        }
-        return this.order >= current.order;
+        return this == DELIVERED
+                || this == FAILED
+                || this == EXPIRED
+                || this == REJECTED;
     }
 }

@@ -1,50 +1,50 @@
 package com.tcs.sms.callbackservice.repository;
 
 import com.tcs.sms.callbackservice.constants.SqlConstants;
-import com.tcs.sms.callbackservice.dto.DeliveryCallbackRequest;
+import com.tcs.sms.callbackservice.model.CallbackAuditEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.lang.NonNull;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Repository;
-
-import java.sql.Timestamp;
 
 @Slf4j
 @Repository
 public class CallbackAuditRepository {
 
-    private final JdbcTemplateRegistry jdbcTemplateRegistry;
+    private final NamedParameterJdbcTemplate jdbcTemplate;
 
-    public CallbackAuditRepository(@NonNull JdbcTemplateRegistry jdbcTemplateRegistry) {
-        this.jdbcTemplateRegistry = jdbcTemplateRegistry;
+    public CallbackAuditRepository(
+            @NonNull NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void saveAudit(@NonNull DatabaseInstance databaseInstance,
-                          @NonNull DeliveryCallbackRequest request,
-                          @Nullable String correlationId,
-                          boolean recordFound,
-                          boolean updated,
-                          @NonNull Timestamp receivedAt) {
-        log.debug("Persisting callback audit database={} umid={} recordFound={} updated={} correlationId={}",
-                databaseInstance, request.getUmid(), recordFound, updated, correlationId);
+    public void save(@NonNull CallbackAuditEvent event) {
 
-        NamedParameterJdbcTemplate jdbcTemplate = jdbcTemplateRegistry.getRequired(databaseInstance);
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("umid", request.getUmid())
-                .addValue("smsStatus", request.getNormalizedSmsStatus())
-                .addValue("errorCode", request.getErrorCode())
-                .addValue("errorDesc", request.getErrorDesc())
-                .addValue("deliveryTime", request.getDeliveryTime())
-                .addValue("correlationId", correlationId)
-                .addValue("sourceDatabase", databaseInstance.name())
-                .addValue("recordFound", recordFound ? "Y" : "N")
-                .addValue("updated", updated ? "Y" : "N")
-                .addValue("receivedAt", receivedAt);
+        MapSqlParameterSource parameters = new MapSqlParameterSource()
+                .addValue("smsRefId", event.getSmsRefId())
+                .addValue("mobileNo", event.getMobileNo())
+                .addValue("smsStatus", event.getSmsStatus())
+                .addValue("errorCode", event.getErrorCode())
+                .addValue("errorDesc", event.getErrorDesc())
+                .addValue("deliveryTime", event.getDeliveryTime())
+                .addValue("smsSentStatusAtCallback", event.getSmsSentStatusAtCallback())
+                .addValue("sentStatusMismatch", event.isSentStatusMismatch() ? "Y" : "N")
+                .addValue("eventType", event.getEventType())
+                .addValue("recordFound", event.isRecordFound() ? "Y" : "N")
+                .addValue("transactionUpdated", event.isTransactionUpdated() ? "Y" : "N")
+                .addValue("correlationId", event.getCorrelationId())
+                .addValue("receivedAt", event.getReceivedAt());
 
-        int rowsInserted = jdbcTemplate.update(SqlConstants.INSERT_CALLBACK_AUDIT, params);
-        log.info("Callback audit persisted database={} umid={} rowsInserted={} correlationId={}",
-                databaseInstance, request.getUmid(), rowsInserted, correlationId);
+        jdbcTemplate.update(
+                SqlConstants.INSERT_CALLBACK_AUDIT,
+                parameters
+        );
+
+        log.debug(
+                "Callback audit persisted smsRefId={} eventType={}",
+                event.getSmsRefId(),
+                event.getEventType()
+        );
     }
 }

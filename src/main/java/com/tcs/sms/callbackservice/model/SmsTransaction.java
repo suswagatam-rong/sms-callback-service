@@ -9,10 +9,9 @@ import java.sql.Timestamp;
 @Value
 @Builder
 public class SmsTransaction {
-
-    String umid;
-    String mobile;
-    SmsStatus deliveryStatus;
+    String smsRefId;
+    String mobileNo;
+    SmsStatus smsStatus;
     String errorCode;
     String errorDesc;
     Timestamp deliveryTime;

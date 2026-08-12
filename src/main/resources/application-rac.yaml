@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    jdbc-url: jdbc:oracle:thin:@<RAC-SCAN-HOST>:<PORT>/<SERVICE_NAME>
+    username:
+    password:
+    driver-class-name: oracle.jdbc.OracleDriver
+
+    hikari:
+      pool-name: sms-callback-rac-pool
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 5000
+
+sms:
+  callback:
+    executor:
+      update:
+        core-pool-size: 8
+        max-pool-size: 32
+        queue-capacity: 500
+        thread-name-prefix: sms-update-
+
+    processing-timeout-ms: 950
