@@ -10,5 +10,6 @@ class SmsCallbackServiceApplicationTests {
 
     @Test
     void contextLoads() {
+        // Smoke test: the complete application context starts successfully.
     }
 }

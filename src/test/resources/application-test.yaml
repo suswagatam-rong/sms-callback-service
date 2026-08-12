@@ -1,28 +1,26 @@
 spring:
   datasource:
-    db1:
-      jdbc-url: jdbc:h2:mem:db1;MODE=Oracle;DB_CLOSE_DELAY=-1
-      username: sa
-      password:
-      driver-class-name: org.h2.Driver
-    db2:
-      jdbc-url: jdbc:h2:mem:db2;MODE=Oracle;DB_CLOSE_DELAY=-1
-      username: sa
-      password:
-      driver-class-name: org.h2.Driver
-    db3:
-      jdbc-url: jdbc:h2:mem:db3;MODE=Oracle;DB_CLOSE_DELAY=-1
-      username: sa
-      password:
-      driver-class-name: org.h2.Driver
-    db4:
-      jdbc-url: jdbc:h2:mem:db4;MODE=Oracle;DB_CLOSE_DELAY=-1
-      username: sa
-      password:
-      driver-class-name: org.h2.Driver
+    jdbc-url: jdbc:h2:mem:sms_callback_test;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
 
 sms:
   callback:
     security:
       username: gateway
       password: testpassword
+
+    executor:
+      update:
+        core-pool-size: 2
+        max-pool-size: 4
+        queue-capacity: 20
+        thread-name-prefix: test-update-
+
+    processing-timeout-ms: 950
+
+    throttling:
+      max-concurrent-requests: 50
+      acquire-timeout-ms: 50
+      queue-saturation-threshold: 0.8
