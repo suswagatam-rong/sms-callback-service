@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.tcs.sms.callbackservice.dto.DeliveryCallbackRequestValidationTest" time="0.843" tests="2" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="gopherProxySet" value="false"/>
+    <property name="awt.toolkit" value="sun.lwawt.macosx.LWCToolkit"/>
+    <property name="file.encoding.pkg" value="sun.io"/>
+    <property name="java.specification.version" value="1.8"/>
+    <property name="sun.cpu.isalist" value=""/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/test-classes:/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/classes:/Users/suswagatam/.m2/repository/org/springframework/spring-webmvc/4.3.30.RELEASE/spring-webmvc-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-aop/4.3.30.RELEASE/spring-aop-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-beans/4.3.30.RELEASE/spring-beans-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-context/4.3.30.RELEASE/spring-context-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-core/4.3.30.RELEASE/spring-core-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-expression/4.3.30.RELEASE/spring-expression-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-web/4.3.30.RELEASE/spring-web-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-orm/4.3.30.RELEASE/spring-orm-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-jdbc/4.3.30.RELEASE/spring-jdbc-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-tx/4.3.30.RELEASE/spring-tx-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.9.10/jackson-databind-2.9.10.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.9.10/jackson-annotations-2.9.10.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.9.10/jackson-core-2.9.10.jar:/Users/suswagatam/.m2/repository/org/hibernate/hibernate-entitymanager/5.2.18.Final/hibernate-entitymanager-5.2.18.Final.jar:/Users/suswagatam/.m2/repository/org/jboss/logging/jboss-logging/3.3.1.Final/jboss-logging-3.3.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/hibernate-core/5.2.18.Final/hibernate-core-5.2.18.Final.jar:/Users/suswagatam/.m2/repository/antlr/antlr/2.7.7/antlr-2.7.7.jar:/Users/suswagatam/.m2/repository/org/jboss/jandex/2.0.3.Final/jandex-2.0.3.Final.jar:/Users/suswagatam/.m2/repository/org/dom4j/dom4j/2.1.1/dom4j-2.1.1.jar:/Users/suswagatam/.m2/repository/org/hibernate/common/hibernate-commons-annotations/5.0.1.Final/hibernate-commons-annotations-5.0.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/javax/persistence/hibernate-jpa-2.1-api/1.0.0.Final/hibernate-jpa-2.1-api-1.0.0.Final.jar:/Users/suswagatam/.m2/repository/org/javassist/javassist/3.22.0-GA/javassist-3.22.0-GA.jar:/Users/suswagatam/.m2/repository/net/bytebuddy/byte-buddy/1.6.14/byte-buddy-1.6.14.jar:/Users/suswagatam/.m2/repository/org/jboss/spec/javax/transaction/jboss-transaction-api_1.2_spec/1.0.1.Final/jboss-transaction-api_1.2_spec-1.0.1.Final.jar:/Users/suswagatam/.m2/repository/com/zaxxer/HikariCP/3.4.5/HikariCP-3.4.5.jar:/Users/suswagatam/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/Users/suswagatam/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/suswagatam/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/validator/hibernate-validator/6.2.5.Final/hibernate-validator-6.2.5.Final.jar:/Users/suswagatam/.m2/repository/jakarta/validation/jakarta.validation-api/2.0.2/jakarta.validation-api-2.0.2.jar:/Users/suswagatam/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar:/Users/suswagatam/.m2/repository/javax/el/javax.el-api/3.0.1-b06/javax.el-api-3.0.1-b06.jar:/Users/suswagatam/.m2/repository/org/glassfish/javax.el/3.0.1-b11/javax.el-3.0.1-b11.jar:/Users/suswagatam/.m2/repository/com/oracle/database/jdbc/ojdbc8/23.26.2.0.0/ojdbc8-23.26.2.0.0.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-web/4.2.12.RELEASE/spring-security-web-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-core/4.2.12.RELEASE/spring-security-core-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-config/4.2.12.RELEASE/spring-security-config-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar:/Users/suswagatam/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/suswagatam/.m2/repository/ch/qos/logback/logback-classic/1.2.13/logback-classic-1.2.13.jar:/Users/suswagatam/.m2/repository/ch/qos/logback/logback-core/1.2.13/logback-core-1.2.13.jar:/Users/suswagatam/.m2/repository/org/fusesource/jansi/jansi/1.18/jansi-1.18.jar:/Users/suswagatam/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/Users/suswagatam/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger2/2.9.2/springfox-swagger2-2.9.2.jar:/Users/suswagatam/.m2/repository/io/swagger/swagger-annotations/1.5.20/swagger-annotations-1.5.20.jar:/Users/suswagatam/.m2/repository/io/swagger/swagger-models/1.5.20/swagger-models-1.5.20.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-spi/2.9.2/springfox-spi-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-core/2.9.2/springfox-core-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-schema/2.9.2/springfox-schema-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger-common/2.9.2/springfox-swagger-common-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-spring-web/2.9.2/springfox-spring-web-2.9.2.jar:/Users/suswagatam/.m2/repository/com/google/guava/guava/20.0/guava-20.0.jar:/Users/suswagatam/.m2/repository/org/springframework/plugin/spring-plugin-core/1.2.0.RELEASE/spring-plugin-core-1.2.0.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/plugin/spring-plugin-metadata/1.2.0.RELEASE/spring-plugin-metadata-1.2.0.RELEASE.jar:/Users/suswagatam/.m2/repository/org/mapstruct/mapstruct/1.2.0.Final/mapstruct-1.2.0.Final.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger-ui/2.9.2/springfox-swagger-ui-2.9.2.jar:"/>
+    <property name="java.vm.vendor" value="Temurin"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value=""/>
+    <property name="java.vm.specification.version" value="1.8"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib"/>
+    <property name="sun.java.command" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/surefire/surefirebooter-20260922101025769_3.jar /Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/surefire 2026-09-22T10-10-25_508-jvmRun1 surefire-20260922101025769_1tmp surefire_0-20260922101025769_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="surefire.test.class.path" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/test-classes:/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/classes:/Users/suswagatam/.m2/repository/org/springframework/spring-webmvc/4.3.30.RELEASE/spring-webmvc-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-aop/4.3.30.RELEASE/spring-aop-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-beans/4.3.30.RELEASE/spring-beans-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-context/4.3.30.RELEASE/spring-context-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-core/4.3.30.RELEASE/spring-core-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-expression/4.3.30.RELEASE/spring-expression-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-web/4.3.30.RELEASE/spring-web-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-orm/4.3.30.RELEASE/spring-orm-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-jdbc/4.3.30.RELEASE/spring-jdbc-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/spring-tx/4.3.30.RELEASE/spring-tx-4.3.30.RELEASE.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.9.10/jackson-databind-2.9.10.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.9.10/jackson-annotations-2.9.10.jar:/Users/suswagatam/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.9.10/jackson-core-2.9.10.jar:/Users/suswagatam/.m2/repository/org/hibernate/hibernate-entitymanager/5.2.18.Final/hibernate-entitymanager-5.2.18.Final.jar:/Users/suswagatam/.m2/repository/org/jboss/logging/jboss-logging/3.3.1.Final/jboss-logging-3.3.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/hibernate-core/5.2.18.Final/hibernate-core-5.2.18.Final.jar:/Users/suswagatam/.m2/repository/antlr/antlr/2.7.7/antlr-2.7.7.jar:/Users/suswagatam/.m2/repository/org/jboss/jandex/2.0.3.Final/jandex-2.0.3.Final.jar:/Users/suswagatam/.m2/repository/org/dom4j/dom4j/2.1.1/dom4j-2.1.1.jar:/Users/suswagatam/.m2/repository/org/hibernate/common/hibernate-commons-annotations/5.0.1.Final/hibernate-commons-annotations-5.0.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/javax/persistence/hibernate-jpa-2.1-api/1.0.0.Final/hibernate-jpa-2.1-api-1.0.0.Final.jar:/Users/suswagatam/.m2/repository/org/javassist/javassist/3.22.0-GA/javassist-3.22.0-GA.jar:/Users/suswagatam/.m2/repository/net/bytebuddy/byte-buddy/1.6.14/byte-buddy-1.6.14.jar:/Users/suswagatam/.m2/repository/org/jboss/spec/javax/transaction/jboss-transaction-api_1.2_spec/1.0.1.Final/jboss-transaction-api_1.2_spec-1.0.1.Final.jar:/Users/suswagatam/.m2/repository/com/zaxxer/HikariCP/3.4.5/HikariCP-3.4.5.jar:/Users/suswagatam/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/Users/suswagatam/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/suswagatam/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar:/Users/suswagatam/.m2/repository/org/hibernate/validator/hibernate-validator/6.2.5.Final/hibernate-validator-6.2.5.Final.jar:/Users/suswagatam/.m2/repository/jakarta/validation/jakarta.validation-api/2.0.2/jakarta.validation-api-2.0.2.jar:/Users/suswagatam/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar:/Users/suswagatam/.m2/repository/javax/el/javax.el-api/3.0.1-b06/javax.el-api-3.0.1-b06.jar:/Users/suswagatam/.m2/repository/org/glassfish/javax.el/3.0.1-b11/javax.el-3.0.1-b11.jar:/Users/suswagatam/.m2/repository/com/oracle/database/jdbc/ojdbc8/23.26.2.0.0/ojdbc8-23.26.2.0.0.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-web/4.2.12.RELEASE/spring-security-web-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-core/4.2.12.RELEASE/spring-security-core-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/security/spring-security-config/4.2.12.RELEASE/spring-security-config-4.2.12.RELEASE.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar:/Users/suswagatam/.m2/repository/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar:/Users/suswagatam/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/suswagatam/.m2/repository/ch/qos/logback/logback-classic/1.2.13/logback-classic-1.2.13.jar:/Users/suswagatam/.m2/repository/ch/qos/logback/logback-core/1.2.13/logback-core-1.2.13.jar:/Users/suswagatam/.m2/repository/org/fusesource/jansi/jansi/1.18/jansi-1.18.jar:/Users/suswagatam/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/Users/suswagatam/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger2/2.9.2/springfox-swagger2-2.9.2.jar:/Users/suswagatam/.m2/repository/io/swagger/swagger-annotations/1.5.20/swagger-annotations-1.5.20.jar:/Users/suswagatam/.m2/repository/io/swagger/swagger-models/1.5.20/swagger-models-1.5.20.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-spi/2.9.2/springfox-spi-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-core/2.9.2/springfox-core-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-schema/2.9.2/springfox-schema-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger-common/2.9.2/springfox-swagger-common-2.9.2.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-spring-web/2.9.2/springfox-spring-web-2.9.2.jar:/Users/suswagatam/.m2/repository/com/google/guava/guava/20.0/guava-20.0.jar:/Users/suswagatam/.m2/repository/org/springframework/plugin/spring-plugin-core/1.2.0.RELEASE/spring-plugin-core-1.2.0.RELEASE.jar:/Users/suswagatam/.m2/repository/org/springframework/plugin/spring-plugin-metadata/1.2.0.RELEASE/spring-plugin-metadata-1.2.0.RELEASE.jar:/Users/suswagatam/.m2/repository/org/mapstruct/mapstruct/1.2.0.Final/mapstruct-1.2.0.Final.jar:/Users/suswagatam/.m2/repository/io/springfox/springfox-swagger-ui/2.9.2/springfox-swagger-ui-2.9.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/suswagatam"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.home" value="/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre"/>
+    <property name="basedir" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service"/>
+    <property name="file.separator" value="/"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.CGraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/surefire/surefirebooter-20260922101025769_3.jar"/>
+    <property name="sun.boot.class.path" value="/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/resources.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/rt.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/sunrsasign.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/jsse.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/jce.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/charsets.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/jfr.jar:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/classes"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="1.8.0_504-b01"/>
+    <property name="user.name" value="suswagatam"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="26.6.2"/>
+    <property name="java.endorsed.dirs" value="/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/endorsed"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/Users/suswagatam/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/wh/vmncydlj64jg3425yc39x21m0000gn/T/"/>
+    <property name="java.version" value="1.8.0_504"/>
+    <property name="user.dir" value="/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service"/>
+    <property name="os.arch" value="x86_64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.lwawt.macosx.CPrinterJob"/>
+    <property name="sun.os.patch.level" value="unknown"/>
+    <property name="java.library.path" value="/Users/suswagatam/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vendor" value="Temurin"/>
+    <property name="java.vm.version" value="25.504-b01"/>
+    <property name="java.specification.maintenance.version" value="6"/>
+    <property name="java.ext.dirs" value="/Users/suswagatam/Library/Java/Extensions:/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home/jre/lib/ext:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="java.class.version" value="52.0"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+  </properties>
+  <testcase name="shouldRejectNonIndianMobileNumbers" classname="com.tcs.sms.callbackservice.dto.DeliveryCallbackRequestValidationTest" time="0.702">
+    <system-out><![CDATA[10:10:26,610 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:10:26,610 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/Users/suswagatam/Developer/Projects/Corporate/sms-callback-service/target/classes/logback.xml]
+10:10:26,676 |-INFO in ch.qos.logback.classic.joran.action.ConfigurationAction - debug attribute not set
+10:10:26,681 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:10:26,683 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - Naming appender as [CONSOLE]
+10:10:26,688 |-INFO in ch.qos.logback.core.joran.action.NestedComplexPropertyIA - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:10:26,736 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:10:26,738 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - Naming appender as [FILE]
+10:10:26,746 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@392781299 - setting totalSizeCap to 1 GB
+10:10:26,752 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@392781299 - Archive files will be limited to [50 MB] each.
+10:10:26,755 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@392781299 - Will use gz compression
+10:10:26,757 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@392781299 - Will use the pattern /Utillity/Utillogs/sms-callback-service/sms-callback-service.%d{yyyy-MM-dd}.%i.log for the active file
+10:10:26,758 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6c9f5c0d - The date pattern is 'yyyy-MM-dd' from file name pattern '/Utillity/Utillogs/sms-callback-service/sms-callback-service.%d{yyyy-MM-dd}.%i.log.gz'.
+10:10:26,758 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6c9f5c0d - Roll-over at midnight.
+10:10:26,761 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6c9f5c0d - Setting initial period to Tue Sep 22 10:10:26 IST 2026
+10:10:26,763 |-INFO in ch.qos.logback.core.joran.action.NestedComplexPropertyIA - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:10:26,766 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Active log file name: /Utillity/Utillogs/sms-callback-service/sms-callback-service.log
+10:10:26,766 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - File property is set to [/Utillity/Utillogs/sms-callback-service/sms-callback-service.log]
+10:10:26,769 |-ERROR in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Failed to create parent directories for [/Utillity/Utillogs/sms-callback-service/sms-callback-service.log]
+10:10:26,769 |-ERROR in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - openFile(/Utillity/Utillogs/sms-callback-service/sms-callback-service.log,true) call failed. java.io.FileNotFoundException: /Utillity/Utillogs/sms-callback-service/sms-callback-service.log (No such file or directory)
+	at java.io.FileNotFoundException: /Utillity/Utillogs/sms-callback-service/sms-callback-service.log (No such file or directory)
+	at 	at java.io.FileOutputStream.open0(Native Method)
+	at 	at java.io.FileOutputStream.open(FileOutputStream.java:270)
+	at 	at java.io.FileOutputStream.<init>(FileOutputStream.java:213)
+	at 	at ch.qos.logback.core.recovery.ResilientFileOutputStream.<init>(ResilientFileOutputStream.java:26)
+	at 	at ch.qos.logback.core.FileAppender.openFile(FileAppender.java:204)
+	at 	at ch.qos.logback.core.FileAppender.start(FileAppender.java:127)
+	at 	at ch.qos.logback.core.rolling.RollingFileAppender.start(RollingFileAppender.java:100)
+	at 	at ch.qos.logback.core.joran.action.AppenderAction.end(AppenderAction.java:90)
+	at 	at ch.qos.logback.core.joran.spi.Interpreter.callEndAction(Interpreter.java:309)
+	at 	at ch.qos.logback.core.joran.spi.Interpreter.endElement(Interpreter.java:193)
+	at 	at ch.qos.logback.core.joran.spi.Interpreter.endElement(Interpreter.java:179)
+	at 	at ch.qos.logback.core.joran.spi.EventPlayer.play(EventPlayer.java:62)
+	at 	at ch.qos.logback.core.joran.GenericConfigurator.doConfigure(GenericConfigurator.java:165)
+	at 	at ch.qos.logback.core.joran.GenericConfigurator.doConfigure(GenericConfigurator.java:152)
+	at 	at ch.qos.logback.core.joran.GenericConfigurator.doConfigure(GenericConfigurator.java:110)
+	at 	at ch.qos.logback.core.joran.GenericConfigurator.doConfigure(GenericConfigurator.java:53)
+	at 	at ch.qos.logback.classic.util.ContextInitializer.configureByResource(ContextInitializer.java:64)
+	at 	at ch.qos.logback.classic.util.ContextInitializer.autoConfig(ContextInitializer.java:134)
+	at 	at org.slf4j.impl.StaticLoggerBinder.init(StaticLoggerBinder.java:84)
+	at 	at org.slf4j.impl.StaticLoggerBinder.<clinit>(StaticLoggerBinder.java:55)
+	at 	at org.slf4j.LoggerFactory.bind(LoggerFactory.java:150)
+	at 	at org.slf4j.LoggerFactory.performInitialization(LoggerFactory.java:124)
+	at 	at org.slf4j.LoggerFactory.getILoggerFactory(LoggerFactory.java:417)
+	at 	at org.slf4j.LoggerFactory.getLogger(LoggerFactory.java:362)
+	at 	at org.jboss.logging.Slf4jLoggerProvider.getLogger(Slf4jLoggerProvider.java:31)
+	at 	at org.jboss.logging.LoggerProviders.logProvider(LoggerProviders.java:156)
+	at 	at org.jboss.logging.LoggerProviders.trySlf4j(LoggerProviders.java:118)
+	at 	at org.jboss.logging.LoggerProviders.findProvider(LoggerProviders.java:103)
+	at 	at org.jboss.logging.LoggerProviders.find(LoggerProviders.java:34)
+	at 	at org.jboss.logging.LoggerProviders.<clinit>(LoggerProviders.java:31)
+	at 	at org.jboss.logging.Logger.getLogger(Logger.java:2465)
+	at 	at org.jboss.logging.Logger$1.run(Logger.java:2565)
+	at 	at java.security.AccessController.doPrivileged(Native Method)
+	at 	at org.jboss.logging.Logger.getMessageLogger(Logger.java:2529)
+	at 	at org.jboss.logging.Logger.getMessageLogger(Logger.java:2516)
+	at 	at org.hibernate.validator.internal.util.logging.LoggerFactory.make(LoggerFactory.java:22)
+	at 	at org.hibernate.validator.internal.util.Version.<clinit>(Version.java:20)
+	at 	at org.hibernate.validator.internal.engine.AbstractConfigurationImpl.<clinit>(AbstractConfigurationImpl.java:84)
+	at 	at org.hibernate.validator.HibernateValidator.createGenericConfiguration(HibernateValidator.java:33)
+	at 	at javax.validation.Validation$GenericBootstrapImpl.configure(Validation.java:296)
+	at 	at javax.validation.Validation.buildDefaultValidatorFactory(Validation.java:103)
+	at 	at com.tcs.sms.callbackservice.dto.DeliveryCallbackRequestValidationTest.<init>(DeliveryCallbackRequestValidationTest.java:19)
+	at 	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at 	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at 	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at 	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner.createTest(BlockJUnit4ClassRunner.java:250)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner.createTest(BlockJUnit4ClassRunner.java:260)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner$2.runReflectiveCall(BlockJUnit4ClassRunner.java:309)
+	at 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner.methodBlock(BlockJUnit4ClassRunner.java:306)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at 	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at 	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at 	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at 	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.controller] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.service] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.repository] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.filter] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.interceptor] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.exception] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.config.CustomParameterOrderPlugin] to TRACE
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.tcs.sms.callbackservice.util] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [org.springframework.jdbc.core] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [org.springframework.jdbc.core.namedparam] to DEBUG
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [org.springframework.security] to WARN
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [org.springframework.web] to INFO
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.LoggerAction - Setting level of logger [com.zaxxer.hikari] to INFO
+10:10:26,772 |-INFO in ch.qos.logback.classic.joran.action.RootLoggerAction - Setting level of ROOT logger to INFO
+10:10:26,772 |-INFO in ch.qos.logback.core.joran.action.AppenderRefAction - Attaching appender named [FILE] to Logger[ROOT]
+10:10:26,774 |-INFO in ch.qos.logback.classic.joran.action.ConfigurationAction - End of configuration.
+10:10:26,774 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2bea5ab4 - Registering current configuration as safe fallback point
+
+]]></system-out>
+  </testcase>
+  <testcase name="shouldAcceptValidIndianMobileNumbers" classname="com.tcs.sms.callbackservice.dto.DeliveryCallbackRequestValidationTest" time="0.035"/>
+</testsuite>

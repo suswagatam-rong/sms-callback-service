@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Paths -->
+    <property name="LOG_DIR" value="/Utillity/Utillogs/sms-callback-service" />
+    <property name="LOG_FILE" value="${LOG_DIR}/sms-callback-service.log" />
+
+    <!-- Patterns -->
+    <property name="LOG_PATTERN_CONSOLE"
+        value="%d{yyyy-MM-dd HH:mm:ss.SSS Z} IST [%thread] %-5level %logger{0}.%method [correlationId=%X{correlationId}] - %msg%n" />
+
+    <property name="LOG_PATTERN_FILE"
+        value="%d{yyyy-MM-dd HH:mm:ss.SSS Z} IST [%thread] %-5level %logger{0}.%method [correlationId=%X{correlationId}] - %msg%n" />
+
+    <!-- Console Appender (with Colors) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN_CONSOLE}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <withJansi>true</withJansi>
+    </appender>
+
+    <!-- File Appender (Size + Time Based Rolling) -->
+    <appender name="FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/sms-callback-service.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>50MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN_FILE}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Log Levels -->
+    <logger name="com.tcs.sms.callbackservice" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.controller" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.service" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.repository" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.filter" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.interceptor" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.exception" level="DEBUG" />
+    <logger name="com.tcs.sms.callbackservice.config.CustomParameterOrderPlugin" level="TRACE" />
+    <logger name="com.tcs.sms.callbackservice.util" level="DEBUG" />
+    <logger name="org.springframework.jdbc.core" level="DEBUG" />
+    <logger name="org.springframework.jdbc.core.namedparam" level="DEBUG" />
+    <logger name="org.springframework.security" level="WARN" />
+    <logger name="org.springframework.web" level="INFO" />
+    <logger name="com.zaxxer.hikari" level="INFO" />
+
+    <root level="INFO">
+        <appender-ref ref="FILE" />
+    </root>
+
+</configuration>
