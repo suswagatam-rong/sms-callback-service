@@ -5,9 +5,10 @@ import com.tcs.sms.callbackservice.dto.DeliveryCallbackRequest;
 import com.tcs.sms.callbackservice.service.SmsDeliveryCallbackService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiIgnore;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import springfox.documentation.annotations.ApiIgnore;
+
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;

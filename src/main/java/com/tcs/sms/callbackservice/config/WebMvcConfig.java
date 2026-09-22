@@ -1,6 +1,5 @@
 package com.tcs.sms.callbackservice.config;
 
-import com.tcs.sms.callbackservice.exception.GlobalExceptionHandler;
 import com.tcs.sms.callbackservice.interceptor.RequestLoggingInterceptor;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
